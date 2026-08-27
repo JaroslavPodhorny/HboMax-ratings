@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Max IMDb Ratings",
+  "version": "1.0.1",
+  "description": "Elegantly displays IMDb ratings for movies and shows on Max.com.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.max.com/*",
+    "*://*.hbomax.com/*",
+    "*://*.imdb.com/*",
+    "*://*.media-imdb.com/*",
+    "*://*.omdbapi.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.max.com/*", "*://*.hbomax.com/*"],
+      "css": ["styles.css"],
+      "js": ["content.js"]
+    }
+  ],
+  "action": {}
+}
